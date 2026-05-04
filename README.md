@@ -144,8 +144,8 @@ fix/xxx → perbaikan bug (contoh: fix/auth-middleware)
 
 ## 👤 Author
 
-**Nama Kamu**  
-GitHub: [@username](https://github.com/username)
+**Nicholaus Tuk Risang Watang**  
+GitHub: [risang443](https://github.com/risang443)
 
 ---
 
