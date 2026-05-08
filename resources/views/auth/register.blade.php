@@ -16,7 +16,7 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-        <!-- Password -->
+         <!-- Password -->
         <div class="mt-4">
             <x-input-label for="password" :value="__('Password')" />
 
@@ -24,6 +24,15 @@
                             type="password"
                             name="password"
                             required autocomplete="new-password" />
+
+            {{-- Password Requirements --}}
+            <ul class="mt-2 text-xs text-gray-500 list-disc list-inside space-y-1">
+                <li>{{ __('Minimal 8 karakter') }}</li>
+                <li>{{ __('Mengandung huruf besar (A-Z)') }}</li>
+                <li>{{ __('Mengandung huruf kecil (a-z)') }}</li>
+                <li>{{ __('Mengandung angka (0-9)') }}</li>
+                <li>{{ __('Mengandung karakter spesial (!@#$%^&*)') }}</li>
+            </ul>
 
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
