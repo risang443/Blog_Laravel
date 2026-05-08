@@ -1,36 +1,39 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ config('app.name', 'Blogegong') }}</title>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=playfair-display:400,400i,700,700i|lora:400,400i,600&display=swap" rel="stylesheet" />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-[#F5ECD7] text-[#2C1810] antialiased min-h-screen" style="font-family:'Lora',Georgia,serif;">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    {{-- Wood grain border --}}
+    <div class="h-1.5 w-full bg-[#5C3D2E]"></div>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <div class="min-h-screen flex flex-col">
+        @include('layouts.navigation')
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+        @if (isset($header))
+            <header class="bg-[#EDE0C4] border-b border-[#D6C9A8]">
+                <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8">
+                    {{ $header }}
+                </div>
+            </header>
+        @endif
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+        <main class="flex-1">
+            {{ $slot }}
+        </main>
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
-        </div>
-    </body>
+        <footer class="bg-[#2C1810] py-6 text-center">
+            <p class="text-xs text-[#D6C9A8] tracking-wide" style="font-style:italic;">
+                © {{ date('Y') }} {{ config('app.name', 'Blogegong') }} &mdash; Dibuat dengan ❤️ menggunakan Laravel
+            </p>
+        </footer>
+    </div>
+</body>
 </html>

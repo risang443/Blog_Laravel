@@ -1,12 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                📰 Semua Artikel
+            <h2 class="text-xl text-[#2C1810]" style="font-family:'Playfair Display',serif; font-style:italic;">
+                Semua Artikel
             </h2>
             @auth
                 <a href="{{ route('posts.create') }}"
-                   class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 transition">
+                   class="text-xs uppercase tracking-widest px-5 py-2 bg-[#5C3D2E] text-[#F5ECD7] border-2 border-[#5C3D2E] rounded-sm hover:bg-transparent hover:text-[#5C3D2E] transition-all duration-200"
+                   style="font-family:'Playfair Display',serif;">
                     + Tulis Post
                 </a>
             @endauth
@@ -16,65 +17,58 @@
     <div class="py-10">
         <div class="max-w-5xl mx-auto sm:px-6 lg:px-8">
 
-            {{-- Alert --}}
             <x-alert />
 
-            {{-- Daftar Post --}}
             @forelse ($posts as $post)
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-5 border border-gray-100 hover:shadow-md transition">
-                    <div class="flex gap-5 p-5">
+                <div class="bg-[#EDE0C4] border border-[#D6C9A8] rounded-sm shadow-[3px_3px_0_#D6C9A8] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#D6C9A8] transition-all duration-200 mb-5 flex gap-5 p-5">
 
-                        {{-- Gambar --}}
-                        @if ($post->image)
-                            <img src="{{ asset('storage/' . $post->image) }}"
-                                 alt="{{ $post->title }}"
-                                 class="w-36 h-24 object-cover rounded-lg flex-shrink-0">
-                        @else
-                            <div class="w-36 h-24 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0 text-3xl text-gray-300">
-                                📄
-                            </div>
-                        @endif
+                    {{-- Gambar --}}
+                    @if ($post->image)
+                        <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}"
+                             class="w-36 h-24 object-cover rounded-sm flex-shrink-0 border border-[#D6C9A8]">
+                    @else
+                        <div class="w-36 h-24 bg-[#F5ECD7] border border-[#D6C9A8] rounded-sm flex items-center justify-center flex-shrink-0 text-3xl text-[#D6C9A8]">
+                            📄
+                        </div>
+                    @endif
 
-                        {{-- Konten --}}
-                        <div class="flex flex-col justify-between flex-1 min-w-0">
-                            <div>
-                                <span class="inline-block text-xs bg-indigo-50 text-indigo-700 font-medium px-2 py-0.5 rounded-full mb-1">
-                                    {{ $post->category->name }}
-                                </span>
-                                <h2 class="text-lg font-semibold text-gray-900 truncate">
-                                    <a href="{{ route('posts.show', $post) }}" class="hover:text-indigo-600 transition">
-                                        {{ $post->title }}
-                                    </a>
-                                </h2>
-                                <p class="text-sm text-gray-500 mt-1 line-clamp-2">
-                                    {{ Str::limit(strip_tags($post->body), 130) }}
-                                </p>
-                            </div>
-                            <div class="flex items-center gap-4 mt-2 text-xs text-gray-400">
-                                <span>👤 {{ $post->user->name }}</span>
-                                <span>🕒 {{ $post->created_at->diffForHumans() }}</span>
-                                <span>💬 {{ $post->comments->count() }} komentar</span>
-                            </div>
+                    {{-- Konten --}}
+                    <div class="flex flex-col justify-between flex-1 min-w-0">
+                        <div>
+                            <span class="inline-block bg-[#4A5240] text-[#F5ECD7] text-xs uppercase tracking-[0.15em] px-2 py-0.5 rounded-sm mb-1">
+                                {{ $post->category->name }}
+                            </span>
+                            <h2 class="text-lg text-[#2C1810] truncate" style="font-family:'Playfair Display',serif;">
+                                <a href="{{ route('posts.show', $post) }}" class="hover:text-[#A0522D] transition-colors">
+                                    {{ $post->title }}
+                                </a>
+                            </h2>
+                            <p class="text-sm text-[#5C3D2E] mt-1 line-clamp-2 leading-relaxed" style="font-style:italic;">
+                                {{ Str::limit(strip_tags($post->body), 130) }}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-2 text-xs text-[#A0522D]" style="font-family:'Lora',serif;">
+                            <span>✦ {{ $post->user->name }}</span>
+                            <span>{{ $post->created_at->diffForHumans() }}</span>
+                            <span>💬 {{ $post->comments->count() }}</span>
                         </div>
                     </div>
                 </div>
             @empty
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-16 text-center">
+                <div class="bg-[#EDE0C4] border border-[#D6C9A8] rounded-sm p-16 text-center">
                     <p class="text-5xl mb-3">📭</p>
-                    <p class="text-gray-500 mb-4">Belum ada artikel. Jadilah yang pertama!</p>
+                    <p class="text-[#5C3D2E] mb-4" style="font-style:italic;">Belum ada artikel. Jadilah yang pertama!</p>
                     @auth
                         <a href="{{ route('posts.create') }}"
-                           class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 transition">
+                           class="inline-block text-xs uppercase tracking-widest px-5 py-2 bg-[#5C3D2E] text-[#F5ECD7] border-2 border-[#5C3D2E] rounded-sm hover:bg-transparent hover:text-[#5C3D2E] transition-all duration-200"
+                           style="font-family:'Playfair Display',serif;">
                             Tulis Sekarang
                         </a>
                     @endauth
                 </div>
             @endforelse
 
-            {{-- Pagination --}}
-            <div class="mt-6">
-                {{ $posts->links() }}
-            </div>
+            <div class="mt-6">{{ $posts->links() }}</div>
         </div>
     </div>
 </x-app-layout>

@@ -2,10 +2,10 @@
 
 @php
 $classes = ($active ?? false)
-            ? 'inline-flex items-center px-1 pt-1 border-b-2 border-indigo-400 text-sm font-medium leading-5 text-gray-900 focus:outline-none focus:border-indigo-700 transition duration-150 ease-in-out'
-            : 'inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium leading-5 text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-gray-700 focus:border-gray-300 transition duration-150 ease-in-out';
+    ? 'inline-flex items-center border-b-2 border-[#C8861A] text-sm text-[#2C1810] font-medium leading-5 transition duration-150 ease-in-out'
+    : 'inline-flex items-center border-b-2 border-transparent text-sm text-[#5C3D2E] leading-5 hover:text-[#2C1810] hover:border-[#D6C9A8] transition duration-150 ease-in-out';
 @endphp
 
-<a {{ $attributes->merge(['class' => $classes]) }}>
+<a {{ $attributes->merge(['class' => $classes]) }} style="font-family:'Lora',serif;">
     {{ $slot }}
 </a>

@@ -1,141 +1,126 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center gap-3">
-            <a href="{{ route('posts.index') }}" class="text-sm text-gray-500 hover:text-gray-700 transition">
-                ← Kembali ke Blog
-            </a>
-        </div>
+        <a href="{{ route('posts.index') }}" class="text-sm text-[#A0522D] hover:text-[#5C3D2E] transition-colors" style="font-family:'Lora',serif;">
+            ← Kembali ke Blog
+        </a>
     </x-slot>
 
     <div class="py-10">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
 
-            {{-- Alert --}}
             <x-alert />
 
             {{-- DETAIL POST --}}
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg mb-6 border border-gray-100">
-                <div class="p-6 sm:p-8">
+            <div class="bg-[#EDE0C4] border border-[#D6C9A8] rounded-sm shadow-[3px_3px_0_#D6C9A8] mb-6 p-6 sm:p-8">
 
-                    {{-- Kategori & Judul --}}
-                    <span class="inline-block text-xs bg-indigo-50 text-indigo-700 font-medium px-2 py-0.5 rounded-full mb-3">
-                        {{ $post->category->name }}
-                    </span>
-                    <h1 class="text-3xl font-bold text-gray-900 leading-tight mb-3">
-                        {{ $post->title }}
-                    </h1>
+                <span class="inline-block bg-[#4A5240] text-[#F5ECD7] text-xs uppercase tracking-[0.15em] px-2 py-0.5 rounded-sm mb-3">
+                    {{ $post->category->name }}
+                </span>
 
-                    {{-- Meta --}}
-                    <div class="flex flex-wrap items-center gap-4 text-sm text-gray-400 mb-5 pb-5 border-b border-gray-100">
-                        <span class="flex items-center gap-1">
-                            👤 <span class="text-gray-600 font-medium">{{ $post->user->name }}</span>
-                        </span>
-                        <span>🕒 {{ $post->created_at->format('d M Y') }}</span>
-                        <span>💬 {{ $post->comments->count() }} komentar</span>
-                    </div>
+                <h1 class="text-3xl text-[#2C1810] leading-tight mb-3" style="font-family:'Playfair Display',serif; font-style:italic;">
+                    {{ $post->title }}
+                </h1>
 
-                    {{-- Gambar --}}
-                    @if ($post->image)
-                        <img src="{{ asset('storage/' . $post->image) }}"
-                             alt="{{ $post->title }}"
-                             class="w-full max-h-96 object-cover rounded-xl mb-6">
-                    @endif
-
-                    {{-- Isi Artikel --}}
-                    <div class="prose prose-gray max-w-none text-gray-700 leading-relaxed whitespace-pre-line">
-                        {{ $post->body }}
-                    </div>
-
-                    {{-- Tombol Edit & Hapus --}}
-                    @auth
-                        @if (auth()->id() === $post->user_id)
-                            <div class="flex gap-3 mt-8 pt-6 border-t border-gray-100">
-                                <a href="{{ route('posts.edit', $post) }}"
-                                   class="inline-flex items-center px-4 py-2 bg-yellow-400 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-yellow-500 transition">
-                                    ✏️ Edit Post
-                                </a>
-                                <form action="{{ route('posts.destroy', $post) }}" method="POST"
-                                      onsubmit="return confirm('Yakin ingin menghapus artikel ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                            class="inline-flex items-center px-4 py-2 bg-red-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-red-600 transition">
-                                        🗑️ Hapus
-                                    </button>
-                                </form>
-                            </div>
-                        @endif
-                    @endauth
+                <div class="flex flex-wrap items-center gap-4 text-xs text-[#A0522D] mb-5 pb-5 border-b border-[#D6C9A8]" style="font-family:'Lora',serif;">
+                    <span>✦ {{ $post->user->name }}</span>
+                    <span>{{ $post->created_at->format('d M Y') }}</span>
+                    <span>💬 {{ $post->comments->count() }} komentar</span>
                 </div>
+
+                @if ($post->image)
+                    <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}"
+                         class="w-full max-h-96 object-cover rounded-sm border border-[#D6C9A8] mb-6">
+                @endif
+
+                <div class="text-[#2C1810] leading-relaxed whitespace-pre-line" style="font-family:'Lora',Georgia,serif; line-height:1.9;">
+                    {{ $post->body }}
+                </div>
+
+                @auth
+                    @if (auth()->id() === $post->user_id)
+                        <div class="flex gap-3 mt-8 pt-6 border-t border-[#D6C9A8]">
+                            <a href="{{ route('posts.edit', $post) }}"
+                               class="text-xs uppercase tracking-widest px-5 py-2 bg-[#C8861A] text-[#F5ECD7] border-2 border-[#C8861A] rounded-sm hover:bg-transparent hover:text-[#C8861A] transition-all duration-200"
+                               style="font-family:'Playfair Display',serif;">
+                                ✏️ Edit
+                            </a>
+                            <form action="{{ route('posts.destroy', $post) }}" method="POST"
+                                  onsubmit="return confirm('Yakin ingin menghapus artikel ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="text-xs uppercase tracking-widest px-5 py-2 bg-transparent text-[#8B1A1A] border-2 border-[#8B1A1A] rounded-sm hover:bg-[#8B1A1A] hover:text-[#F5ECD7] transition-all duration-200"
+                                        style="font-family:'Playfair Display',serif;">
+                                    🗑️ Hapus
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+                @endauth
             </div>
 
             {{-- KOMENTAR --}}
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border border-gray-100">
-                <div class="p-6 sm:p-8">
-                    <h2 class="text-lg font-semibold text-gray-800 mb-6">
-                        💬 Komentar ({{ $post->comments->count() }})
-                    </h2>
+            <div class="bg-[#EDE0C4] border border-[#D6C9A8] rounded-sm shadow-[3px_3px_0_#D6C9A8] p-6 sm:p-8">
+                <h2 class="text-xl text-[#2C1810] mb-2" style="font-family:'Playfair Display',serif; font-style:italic;">
+                    Komentar
+                </h2>
+                <div class="flex items-center gap-3 text-[#C8861A] text-xs tracking-[0.3em] mb-6">
+                    <div class="h-px flex-1 bg-gradient-to-r from-[#C8861A] to-transparent"></div>
+                    ✦ {{ $post->comments->count() }} komentar
+                    <div class="h-px flex-1 bg-gradient-to-l from-[#C8861A] to-transparent"></div>
+                </div>
 
-                    {{-- Form Tambah Komentar --}}
-                    @auth
-                        <form action="{{ route('comments.store', $post) }}" method="POST" class="mb-8">
-                            @csrf
-                            <div class="mb-3">
-                                <x-input-label for="body" :value="__('Tulis Komentar')" />
-                                <textarea
-                                    id="body"
-                                    name="body"
-                                    rows="3"
-                                    placeholder="Tulis komentar kamu..."
-                                    class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm resize-none">{{ old('body') }}</textarea>
-                                <x-input-error :messages="$errors->get('body')" class="mt-2" />
-                            </div>
+                @auth
+                    <form action="{{ route('comments.store', $post) }}" method="POST" class="mb-8">
+                        @csrf
+                        <x-input-label for="body" :value="__('Tulis Komentar')" />
+                        <textarea id="body" name="body" rows="3"
+                                  placeholder="Bagikan pendapatmu..."
+                                  class="mt-1 block w-full bg-[#F5ECD7] border border-[#D6C9A8] text-[#2C1810] rounded-sm shadow-sm text-sm px-3 py-2 focus:border-[#A0522D] focus:ring-1 focus:ring-[#A0522D] focus:outline-none transition-colors resize-none"
+                                  style="font-family:'Lora',serif;">{{ old('body') }}</textarea>
+                        <x-input-error :messages="$errors->get('body')" class="mt-2" />
+                        <div class="mt-3">
                             <x-primary-button>Kirim Komentar</x-primary-button>
-                        </form>
-                    @else
-                        <div class="mb-6 p-4 bg-gray-50 rounded-lg text-sm text-gray-500 border border-gray-100">
-                            <a href="{{ route('login') }}" class="text-indigo-600 font-medium hover:underline">Login</a>
-                            untuk menambahkan komentar.
                         </div>
-                    @endauth
-
-                    {{-- Daftar Komentar --}}
-                    <div class="space-y-5">
-                        @forelse ($post->comments as $comment)
-                            <div class="flex gap-3 pb-5 border-b border-gray-100 last:border-0 last:pb-0">
-                                {{-- Avatar --}}
-                                <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center flex-shrink-0">
-                                    {{ strtoupper(substr($comment->user->name, 0, 1)) }}
-                                </div>
-
-                                {{-- Isi Komentar --}}
-                                <div class="flex-1">
-                                    <div class="flex justify-between items-start">
-                                        <div>
-                                            <span class="font-semibold text-sm text-gray-800">{{ $comment->user->name }}</span>
-                                            <span class="text-xs text-gray-400 ml-2">{{ $comment->created_at->diffForHumans() }}</span>
-                                        </div>
-                                        @auth
-                                            @if (auth()->id() === $comment->user_id)
-                                                <form action="{{ route('comments.destroy', $comment) }}" method="POST"
-                                                      onsubmit="return confirm('Hapus komentar ini?')">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button class="text-xs text-red-400 hover:text-red-600 transition">Hapus</button>
-                                                </form>
-                                            @endif
-                                        @endauth
-                                    </div>
-                                    <p class="text-sm text-gray-600 mt-1 leading-relaxed">{{ $comment->body }}</p>
-                                </div>
-                            </div>
-                        @empty
-                            <div class="text-center py-8 text-gray-400">
-                                <p class="text-3xl mb-2">💬</p>
-                                <p class="text-sm">Belum ada komentar. Jadilah yang pertama!</p>
-                            </div>
-                        @endforelse
+                    </form>
+                @else
+                    <div class="mb-6 px-4 py-3 bg-[#F5ECD7] border border-[#D6C9A8] rounded-sm text-sm text-[#5C3D2E]" style="font-family:'Lora',serif;">
+                        <a href="{{ route('login') }}" class="text-[#A0522D] hover:underline">Masuk</a> untuk menambahkan komentar.
                     </div>
+                @endauth
+
+                <div class="space-y-5">
+                    @forelse ($post->comments as $comment)
+                        <div class="flex gap-3 pb-5 border-b border-[#D6C9A8] last:border-0 last:pb-0">
+                            <div class="w-9 h-9 rounded-full border-2 border-[#A0522D] bg-[#F5ECD7] text-[#A0522D] font-bold text-sm flex items-center justify-center flex-shrink-0">
+                                {{ strtoupper(substr($comment->user->name, 0, 1)) }}
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <span class="text-sm font-semibold text-[#2C1810]" style="font-family:'Playfair Display',serif;">{{ $comment->user->name }}</span>
+                                        <span class="text-xs text-[#A0522D] ml-2" style="font-family:'Lora',serif;">{{ $comment->created_at->diffForHumans() }}</span>
+                                    </div>
+                                    @auth
+                                        @if (auth()->id() === $comment->user_id)
+                                            <form action="{{ route('comments.destroy', $comment) }}" method="POST"
+                                                  onsubmit="return confirm('Hapus komentar ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button class="text-xs text-[#8B1A1A] hover:underline transition" style="font-family:'Lora',serif;">Hapus</button>
+                                            </form>
+                                        @endif
+                                    @endauth
+                                </div>
+                                <p class="text-sm text-[#5C3D2E] mt-1 leading-relaxed" style="font-family:'Lora',serif;">{{ $comment->body }}</p>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="text-center py-8 text-[#A0522D]">
+                            <p class="text-3xl mb-2">💬</p>
+                            <p class="text-sm" style="font-style:italic;">Belum ada komentar. Jadilah yang pertama!</p>
+                        </div>
+                    @endforelse
                 </div>
             </div>
 
